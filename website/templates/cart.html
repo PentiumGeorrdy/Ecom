@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %} Panier {% endblock %}
+
+{% block body %}
+
+<div class="container my-5">
+    <h1 class="text-center mb-5" style="color: white;">Mon Panier</h1>
+
+    {% if cart %}
+        <div class="row">
+            <!-- Liste des articles -->
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body">
+                        {% for item in cart %}
+                        <div class="row align-items-center mb-4 pb-4 border-bottom">
+                            <!-- Image du produit -->
+                            <div class="col-md-3 text-center">
+                                <img src="{{ url_for('admin.get_image', filename=item.product.product_picture) if item.product.product_picture else '/static/images/no-image.jpg' }}"
+                                     alt="{{ item.product.product_name }}"
+                                     class="img-fluid rounded shadow-sm"
+                                     style="max-height: 150px; object-fit: cover;">
+                            </div>
+
+                            <!-- Détails du produit -->
+                            <div class="col-md-9">
+                                <h4>{{ item.product.product_name }}</h4>
+                                
+                                <div class="d-flex align-items-center my-3">
+                                    <label class="me-3"><strong>Quantité :</strong></label>
+                                    
+                                    <!-- Bouton Moins -->
+                                    <button class="btn btn-outline-secondary btn-sm minus-cart" pid="{{ item.id }}">
+                                        -<i class="fas fa-minus"></i>
+                                    </button>
+                                    
+                                    <!-- Quantité affichée -->
+                                    <span class="mx-3 fw-bold" id="quantity{{ item.id }}">{{ item.quantity }}</span>
+                                    
+                                    <!-- Bouton Plus -->
+                                    <button class="btn btn-outline-secondary btn-sm plus-cart" pid="{{ item.id }}">
+                                        +<i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <p class="mb-0">
+                                        <strong>Prix unitaire : {{ item.product.current_price }}</strong>
+                                    </p>
+                                    <p class="mb-0 text-primary">
+                                        <strong>Sous-total : <span id="subtotal{{ item.id }}">{{ item.quantity * item.product.current_price }}</span></strong>
+                                    </p>
+                                </div>
+
+                                <!-- Bouton Supprimer -->
+                                <div class="mt-3">
+                                    <button class="btn btn-danger btn-sm remove-cart" pid="{{ item.id }}">
+                                        <i class="fas fa-trash"></i> Supprimer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Résumé du panier -->
+            <div class="col-lg-4">
+                <div class="card sticky-top" style="top: 100px;">
+                    <div class="card-body">
+                        <h3>Résumé du panier</h3>
+                        <hr>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Montant total</span>
+                                <strong>Ksh <span id="amount_tt">{{ amount }}</span></strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Frais de livraison</span>
+                                <strong>Ksh 200</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between bg-light">
+                                <strong>Total à payer</strong>
+                                <strong>Ksh <span id="totalamount">{{ total }}</span></strong>
+                            </li>
+                        </ul>
+                        <div class="mt-4">
+                            <a href="/place-order" class="btn btn-success btn-lg w-100">
+                                Passer la commande
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="text-center py-5">
+            <h3 style="color: white;">Votre panier est vide</h3>
+            <a href="/" class="btn btn-primary mt-3">Continuer mes achats</a>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

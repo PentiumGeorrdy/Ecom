@@ -1,0 +1,37 @@
+body {
+    background-color: rgb(124, 14, 151);
+}
+
+/*navbar section*/
+#navbar{
+    background-color: white;
+}
+#navcontainer a{
+    color: orange;
+    font-size: 30px;
+    margin-right: -2px;
+}
+#lia1
+{
+    font-family: cursive;
+    font-size: 19px;
+}
+.dropdown-menu li a{
+    font-size: 17px;
+}
+
+#footer{
+    background-color: orange;
+    color: white;
+    width: 100vw;
+    margin-left: -59px;
+}
+
+#img{
+    justify-content: center;
+    transition: all 0.7s ease;
+}
+#img:hover{
+    border-radius: 10px;
+    transform: scale(0.8);
+}

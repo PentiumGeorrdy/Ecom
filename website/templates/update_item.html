@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %} Modifier produit {% endblock %}
+
+{% block body %}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4" style="color: white;">Modifier le produit</h2>
+
+    <div class="card mx-auto" style="max-width: 600px;">
+        <div class="card-body">
+            <form method="POST" enctype="multipart/form-data">
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ form.product_name.label(class="form-label") }}
+                    {{ form.product_name(class="form-control", value=item.product_name if not form.product_name.data else form.product_name.data) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.current_price.label(class="form-label") }}
+                    {{ form.current_price(class="form-control") }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.previous_price.label(class="form-label") }}
+                    {{ form.previous_price(class="form-control") }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.in_stock.label(class="form-label") }}
+                    {{ form.in_stock(class="form-control") }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.product_picture.label(class="form-label") }}
+                    {{ form.product_picture(class="form-control") }}
+                    {% if item.product_picture %}
+                        <img src="{{ url_for('admin.get_image', filename=item.product_picture) }}" 
+                             alt="" style="max-height: 150px; margin-top: 10px; border-radius: 8px;">
+                    {% endif %}
+                </div>
+
+                <div class="mb-3 form-check">
+                    {{ form.flash_sale(class="form-check-input") }}
+                    {{ form.flash_sale.label(class="form-check-label") }}
+                </div>
+
+                <button type="submit" class="btn btn-success">Enregistrer les modifications</button>
+                <a href="{{ url_for('admin.shop_items') }}" class="btn btn-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

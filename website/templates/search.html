@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %} Recherche {% endblock %}
+
+{% block body %}
+
+<div class="container my-5 text-center">
+    <h1 style="color: white;">TEST RECHERCHE</h1>
+    <h3 style="color: yellow;">Terme recherché : "{{ search_query }}"</h3>
+    
+    {% if items %}
+        <p style="color: lime;">{{ items|length }} produit(s) trouvé(s) :</p>
+        {% for item in items %}
+            <div style="background: white; margin: 20px; padding: 20px; border-radius: 10px;">
+                <h4>{{ item.product_name }}</h4>
+                <p>Prix : Ksh {{ item.current_price }}</p>
+                <img src="{{ item.product_picture }}" alt="" style="max-height: 200px;">
+            </div>
+        {% endfor %}
+    {% else %}
+        <h3 style="color: orange;">Aucun produit trouvé</h3>
+    {% endif %}
+</div>
+
+{% endblock %}
